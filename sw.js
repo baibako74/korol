@@ -1,5 +1,5 @@
 // Сначала свежая версия из интернета, без интернета последняя сохранённая
-const CACHE='korol-948200faf0',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
+const CACHE='korol-e6158449c3',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('korol-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
