@@ -192,7 +192,7 @@ let moving=false;
 const cellXY=c=>XC[c]?XC[c].slice(0,2):BASE[c].slice();
 let place=null,panel=null,hover=null;
 // большие здания занимают несколько клеточек: [ширина, высота], якорь слева сверху
-const BIG={hospital:[2,2],academy:[1,2],barracks:[2,1]},NB={};
+const BIG={hospital:[2,2],academy:[1,2],barracks:[2,2]},NB={};
 for(const c of ALLC){const[x,y]=cellXY(c),f=(a,b)=>ALLC.find(d=>{const[u,v]=cellXY(d);return u-x>=a[0]&&u-x<=a[1]&&v-y>=b[0]&&v-y<=b[1]});NB[c]=[f([80,130],[-18,18]),f([-18,18],[85,125])]}
 const zof=(k,i)=>k=='house'?hsize((S.hs||[])[i]||1):BIG[k]||[1,1],isBig=(k,i)=>{const z=zof(k,i);return z[0]*z[1]>1};
 function foot(k,c,i){const z=zof(k,i);if(z[0]*z[1]<2)return[c];const l=[c];if(z[0]>1)l.push(NB[c][0]);if(z[1]>1){l.push(NB[c][1]);if(z[0]>1){const d=NB[c][1];l.push(d==null?null:NB[d][0])}}return l.some(v=>v==null)?null:l}
@@ -867,10 +867,10 @@ if(k=='castle'){if(l==1)return T('h1',x,y+8,.78);if(l>3)T('keep'+l,x,y-(l>4?52:5
 if(k=='tower')return drawTower(x,y);
 if(k=='hospital'){E(x+4,y+4,66,12,'#0003');T('hosp',x,y+10,.68+l*.035);if(hurtN()&&!war){const n=hurtN();for(let i=0;i<Math.min(3,n);i++)T('p_idle',x-50+i*50,y+17,.55,time*6+i*3)}return}
 if(k=='academy'){E(x+4,y+5,36,8,'#0004');T('acad',x,y+7,.58+l*.045);if(S.rs)for(let i=0;i<6;i++){const q=(time*.5+i/6)%1;C(x+Math.sin(i*2.4+time)*16,y-165-l*14-q*34,(1-q)*5,['#ffd95e','#a8ecff','#f59ac0'][i%3])}return}
-if(k=='barracks'){x+=20;E(x+42,y-8,38,19,sn3()?'#c9bfae':'#c79f63');E(x+42,y-9,34,16,sn3()?'#dcd4c6':'#d9b679');
+if(k=='barracks'){x+=40;y-=14;E(x+42,y-8,38,19,sn3()?'#c9bfae':'#c79f63');E(x+42,y-9,34,16,sn3()?'#dcd4c6':'#d9b679');
 R(x+61,y-47,5,38,'#22182b');R(x+62,y-46,3,36,'#a8713f');C(x+63.5,y-44,13,'#22182b');C(x+63.5,y-44,11,'#f4ecd8');C(x+63.5,y-44,7.5,'#d23140');C(x+63.5,y-44,3.5,'#f4ecd8');R(x+57,y-47,11,2,'#22182b');
 E(x+36,y-3,9,3,'#0004');R(x+34,y-32,5,29,'#22182b');R(x+35,y-31,3,27,'#8a5a30');R(x+22,y-30,29,6,'#22182b');R(x+23,y-29,27,4,'#a8713f');E(x+36.5,y-24,9,12,'#22182b');E(x+36.5,y-24,7,10,'#e3bd62');R(x+30,y-26,13,2.5,'#a8713f');R(x+31,y-19,11,2,'#a8713f');C(x+36.5,y-40,8,'#22182b');C(x+36.5,y-40,6,'#f0cf7a');
-return T(l>1?'barracks':'archery',x-56,y+9,.64+l*.04)}
+return T(l>1?'barracks':'archery',x-62,y+4,.84+l*.05)}
 if(k=='forge'){T('h2',x-6,y+6,.5+l*.03);T('ore',x-28,y+10,.3);flame(x+28,y+8,.7);return}
 if(k=='store'){if(l>3)T('h3',x+15,y-9,.52);T('h3',x-8,y+4,.5+Math.min(l,4)*.035);if(l>4){T('goldr',x-26,y+9,.9);T('goldr',x-14,y+12,.7)}if(l>2)T('wood',x-24,y+13,.55);return pile(x+14,y+8)}
 if(k=='farm'){R(x-10,y-36,46,42,'#4a3018');R(x-8,y-34,42,38,'#7a5a2e');for(let i=0;i<24;i++)R(x-6+i%6*7,y-34+(i/6|0)*9+Math.sin(time*2+i),3,6+l*2,'#f0c64c');T('h1',x-22,y+6,.42);for(let i=0;i<l;i++)sheep(x+14+i*13,y+8+i%2*5,i);return}
@@ -1055,7 +1055,7 @@ let last=performance.now(),tick=0;
 let bad=0;function loop(now){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;try{update(dt);draw();if((tick+=dt)>.3){tick=0;ui()}bad=0}catch(e){if(bad++<3)console.error(e);while(g.globalAlpha!=1)g.globalAlpha=1}}
 loaded.then(()=>{sync();place0();ui();menu('start');fromLink();addEventListener('hashchange',fromLink);openCloud();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}last=performance.now();requestAnimationFrame(loop)});
 </script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-(()=>{const V='6c0961aa9d';let bar=0;async function look(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===V)return;let last='';try{last=sessionStorage.getItem('kd_upd')||''}catch(e){}
+(()=>{const V='5a53ccbd13';let bar=0;async function look(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===V)return;let last='';try{last=sessionStorage.getItem('kd_upd')||''}catch(e){}
 if(!started&&last!==v){try{sessionStorage.setItem('kd_upd',v)}catch(e){}location.reload();return}if(bar)return;bar=document.createElement('button');bar.textContent='Вышла новая версия. Обновить ▶';bar.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:9;font-size:18px;padding:6px 20px';bar.onclick=()=>{if(war){say('Сначала закончи бой, потом обнови игру.',4);return}save(true);location.reload()};document.body.append(bar)}catch(e){}}
 look();setInterval(look,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()})})()</script>
 </body></html>
