@@ -1,0 +1,14 @@
+# Бесплатная база засыпает без дела, поэтому пару раз в неделю её будим
+name: ping
+on:
+  schedule:
+    - cron: '17 5 * * 1,3,5,6'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST https://hyimklekbmgaojzdwelo.supabase.co/rest/v1/rpc/kd_get \
+            -H 'apikey: sb_publishable_Dp0DgCgx8S3TR0JOcHTy8g_fUGjbLLk' -H 'Content-Type: application/json' -d '{"p_t":"ping"}'
